@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="cocGold" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="cocSlate" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 4L54 13V30C54 44.5 44.5 55.2 32 60C19.5 55.2 10 44.5 10 30V13L32 4Z" fill="url(#cocSlate)" stroke="url(#cocGold)" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M32 10L48 16.8V29.8C48 41 40.8 49.4 32 53.4C23.2 49.4 16 41 16 29.8V16.8L32 10Z" stroke="rgba(251,191,36,0.28)" stroke-width="1.5"/>
+  <circle cx="24" cy="24" r="3.5" fill="#38bdf8" stroke="#fde047" stroke-width="1.5"/>
+  <circle cx="40" cy="24" r="3.5" fill="#a855f7" stroke="#fde047" stroke-width="1.5"/>
+  <circle cx="32" cy="40" r="4" fill="#10b981" stroke="#fde047" stroke-width="1.5"/>
+  <path d="M24 27.5V31C24 34 27 36 32 36M40 27.5V31C40 34 37 36 32 36" stroke="url(#cocGold)" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
