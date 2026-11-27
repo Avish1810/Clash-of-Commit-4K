@@ -97,11 +97,11 @@ export class CollaborativeToolbar {
   private render(): void {
     this.container.innerHTML = `
       <div class="toolbar-wrapper">
-        <!-- Logo & Branding (Clash of Commit 4K Crest) -->
+        <!-- Logo & Branding (Collab Canva 2.0) -->
         <div class="brand-section">
-          <div class="brand-logo" title="Clash of Commit — 4K Real-Time Collaborative Command Canvas">
-            <img src="/icon.svg" alt="Clash of Commit" class="brand-crest-img" width="24" height="24" />
-            <span class="brand-text coc-display">Clash<span class="accent-gold">OfCommit</span></span>
+          <div class="brand-logo" title="Collab Canva 2.0 — 4K Real-Time Collaborative Command Canvas">
+            <img src="/icon.svg" alt="Collab Canva 2.0" class="brand-crest-img" width="24" height="24" />
+            <span class="brand-text coc-display">Collab <span class="accent-gold">Canva 2.0</span></span>
           </div>
           <span class="badge-offline-first" id="brandPersistenceBadge" title="Offline-First IndexedDB Persistent">Synced</span>
           <span class="app-title-editable" id="docTitle" contenteditable="true" title="Click to rename board">Clan War Room</span>
