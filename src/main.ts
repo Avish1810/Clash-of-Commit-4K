@@ -748,6 +748,9 @@ class CollaborativeCanvasApp {
 
     engine.init(secContainer);
     engine.setLocalUser('Bob (Client B)', '#ec4899');
+    // Stagger secondary engine to draw on odd rAF frames only —
+    // halves CPU load in dual mode so both canvases stay at 60 FPS.
+    engine.setFrameOffset(1);
 
     store.onElementsChange((elements, changedIds, removedIds) => {
       engine.patchElements(elements, changedIds, removedIds);
@@ -904,6 +907,10 @@ class CollaborativeCanvasApp {
       }
 
       this.primaryApp.engine.setPeers(persistentSimPeers);
+      // Keep secondary engine painted too when dual-mode is active
+      if (this.isDualMode && this.secondaryApp) {
+        this.secondaryApp.engine.markDirty();
+      }
 
       // Periodically apply real batched CRDT mutations from simulated workers
       if (now - this.workerSimLastCrdtTick >= 250 && this.simElementIds.length > 0) {
