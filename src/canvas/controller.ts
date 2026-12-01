@@ -853,14 +853,20 @@ export class CanvasEngine implements CanvasController {
         this.ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
         this.ctx.fillRect(s.x + 2, s.y + 3, sw, sh);
       }
-      this.ctx.beginPath();
-      this.ctx.roundRect(s.x, s.y, sw, sh, radius);
-      this.ctx.fillStyle = el.color;
-      this.ctx.fill();
+      if (sw < 35 && !isSelected && !isFlashed) {
+        // Fast solid rect at medium-small zoom-out without roundRect path overhead
+        this.ctx.fillStyle = el.color;
+        this.ctx.fillRect(s.x, s.y, sw, sh);
+      } else {
+        this.ctx.beginPath();
+        this.ctx.roundRect(s.x, s.y, sw, sh, radius);
+        this.ctx.fillStyle = el.color;
+        this.ctx.fill();
 
-      this.ctx.lineWidth = strokeWidth;
-      this.ctx.strokeStyle = strokeColor;
-      this.ctx.stroke();
+        this.ctx.lineWidth = strokeWidth;
+        this.ctx.strokeStyle = strokeColor;
+        this.ctx.stroke();
+      }
 
       if (sw >= 28 && sh >= 18) {
         const textPadding = Math.max(6, 14 * this.camera.zoom);
@@ -1332,7 +1338,7 @@ export class CanvasEngine implements CanvasController {
   ): void {
     const totalPeers = this.remotePeers.size;
     if (totalPeers > 0) {
-      const maxFullBadges = 16;
+      const maxFullBadges = totalPeers > 100 ? 6 : 16;
       let badgesDrawn = 0;
       const batchedByColor = new Map<string, number[]>();
 

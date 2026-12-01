@@ -886,8 +886,16 @@ class CollaborativeCanvasApp {
     this.showToast('Live 1,000-worker simulation active (60 FPS)', 'success');
 
     this.workerSimLastCrdtTick = performance.now();
+    let lastSimFrameAt = 0;
     const step = (now: number) => {
       if (!this.workerSimActive) return;
+
+      // Cap simulation updates at ~60 Hz so 120Hz/144Hz monitors don't over-render 2.4x
+      if (now - lastSimFrameAt < 15.5) {
+        this.workerSimRafId = requestAnimationFrame(step);
+        return;
+      }
+      lastSimFrameAt = now;
 
       const minX = cam.x - 1600;
       const maxX = cam.x + 1600;
