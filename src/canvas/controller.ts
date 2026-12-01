@@ -574,8 +574,8 @@ export class CanvasEngine implements CanvasController {
     this.ctx.save();
     this.ctx.scale(dpr, dpr);
 
-    // Canvas Background
-    this.ctx.fillStyle = '#0a0f1d';
+    // Canvas Background (Swiss Architectural Drafting Paper)
+    this.ctx.fillStyle = '#F5F3EE';
     this.ctx.fillRect(0, 0, w, h);
     this.drawDotGrid(w, h);
 
@@ -714,8 +714,8 @@ export class CanvasEngine implements CanvasController {
       const pctx = this.dotPatternCanvas.getContext('2d');
       if (pctx) {
         pctx.clearRect(0, 0, tileSize, tileSize);
-        pctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
-        const r = Math.max(1, 1.2 * zoom);
+        pctx.fillStyle = 'rgba(17, 17, 17, 0.14)';
+        const r = Math.max(1, 1.15 * zoom);
         pctx.beginPath();
         pctx.arc(r + 1, r + 1, r, 0, Math.PI * 2);
         pctx.fill();
@@ -1208,7 +1208,7 @@ export class CanvasEngine implements CanvasController {
     const sh = (maxY - minY) * this.camera.zoom;
 
     this.ctx.save();
-    this.ctx.strokeStyle = '#fbbf24';
+    this.ctx.strokeStyle = '#FF4D00';
     this.ctx.lineWidth = 1.75;
     this.ctx.strokeRect(s.x - 3, s.y - 3, sw + 6, sh + 6);
 
@@ -1224,8 +1224,8 @@ export class CanvasEngine implements CanvasController {
       { type: 'w', x: s.x - 3, y: s.y + sh / 2 }
     ];
 
-    this.ctx.fillStyle = '#0f172a';
-    this.ctx.strokeStyle = '#fbbf24';
+    this.ctx.fillStyle = '#FFFFFF';
+    this.ctx.strokeStyle = '#FF4D00';
     this.ctx.lineWidth = 1.75;
     handles.forEach((h) => {
       this.ctx.fillRect(h.x - hSize / 2, h.y - hSize / 2, hSize, hSize);
@@ -1386,22 +1386,22 @@ export class CanvasEngine implements CanvasController {
       this.ctx.restore();
 
       if (totalPeers > 2) {
-        const badgeText = `⚔ ${totalPeers.toLocaleString()} Clan Workers Active`;
+        const badgeText = `${totalPeers.toLocaleString()} Active Workers`;
         this.ctx.save();
-        this.ctx.font = '600 11px system-ui, sans-serif';
-        const tw = this.ctx.measureText(badgeText).width + 20;
+        this.ctx.font = '600 11px Inter, system-ui, sans-serif';
+        const tw = this.ctx.measureText(badgeText).width + 24;
         const bx = Math.max(14, viewW / 2 - tw / 2);
         const by = 14;
-        this.ctx.fillStyle = 'rgba(11, 16, 28, 0.92)';
-        this.ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
-        this.ctx.lineWidth = 1.2;
+        this.ctx.fillStyle = '#111111';
+        this.ctx.strokeStyle = '#FF4D00';
+        this.ctx.lineWidth = 1.25;
         this.ctx.beginPath();
-        this.ctx.roundRect(bx, by, tw, 24, 12);
+        this.ctx.roundRect(bx, by, tw, 24, 999);
         this.ctx.fill();
         this.ctx.stroke();
-        this.ctx.fillStyle = '#fde68a';
+        this.ctx.fillStyle = '#FFFFFF';
         this.ctx.textBaseline = 'middle';
-        this.ctx.fillText(badgeText, bx + 10, by + 12);
+        this.ctx.fillText(badgeText, bx + 12, by + 12);
         this.ctx.restore();
       }
     }
@@ -1462,16 +1462,16 @@ export class CanvasEngine implements CanvasController {
     }
 
     this.ctx.save();
-    this.ctx.fillStyle = 'rgba(11, 16, 28, 0.95)';
-    this.ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+    this.ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+    this.ctx.strokeStyle = '#CFCBC0';
     this.ctx.lineWidth = 1.2;
     this.ctx.beginPath();
-    this.ctx.roundRect(mapX, mapY, mapW, mapH, 10);
+    this.ctx.roundRect(mapX, mapY, mapW, mapH, 8);
     this.ctx.fill();
     this.ctx.stroke();
 
     this.ctx.beginPath();
-    this.ctx.roundRect(mapX, mapY, mapW, mapH, 10);
+    this.ctx.roundRect(mapX, mapY, mapW, mapH, 8);
     this.ctx.clip();
 
     this.ctx.drawImage(this.minimapCacheCanvas, mapX, mapY);
@@ -1483,19 +1483,19 @@ export class CanvasEngine implements CanvasController {
     const camX = cx + (this.camera.x - viewW / (2 * this.camera.zoom)) * scale;
     const camY = cy + (this.camera.y - viewH / (2 * this.camera.zoom)) * scale;
 
-    this.ctx.fillStyle = 'rgba(251, 191, 36, 0.14)';
-    this.ctx.strokeStyle = '#fbbf24';
+    this.ctx.fillStyle = 'rgba(255, 77, 0, 0.12)';
+    this.ctx.strokeStyle = '#FF4D00';
     this.ctx.lineWidth = 1.5;
     this.ctx.fillRect(camX, camY, camW, camH);
     this.ctx.strokeRect(camX, camY, camW, camH);
 
-    // Crisp pill backdrop so 1,000+ objects never obscure the RADAR label
-    this.ctx.fillStyle = 'rgba(6, 9, 17, 0.88)';
+    // Crisp Swiss ink pill backdrop for RADAR label
+    this.ctx.fillStyle = '#111111';
     this.ctx.beginPath();
     this.ctx.roundRect(mapX + 6, mapY + 6, 44, 15, 4);
     this.ctx.fill();
-    this.ctx.fillStyle = '#fbbf24';
-    this.ctx.font = '700 8px system-ui, sans-serif';
+    this.ctx.fillStyle = '#FFFFFF';
+    this.ctx.font = '700 8px JetBrains Mono, monospace';
     this.ctx.textBaseline = 'middle';
     this.ctx.fillText('RADAR', mapX + 12, mapY + 13.5);
 

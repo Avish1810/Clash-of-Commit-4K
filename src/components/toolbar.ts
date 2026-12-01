@@ -99,9 +99,10 @@ export class CollaborativeToolbar {
       <div class="toolbar-wrapper">
         <!-- Logo & Branding (Collab Canva 2.0) -->
         <div class="brand-section">
-          <div class="brand-logo" title="Collab Canva 2.0 — 4K Real-Time Collaborative Command Canvas">
+          <div class="brand-logo" title="Collab Canva 2.0 — Real-Time Architectural Canvas">
             <img src="/icon.svg" alt="Collab Canva 2.0" class="brand-crest-img" width="24" height="24" />
-            <span class="brand-text coc-display">Collab <span class="accent-gold">Canva 2.0</span></span>
+            <span class="brand-text coc-display">Collab <span class="accent-gold">Canva</span></span>
+            <span class="brand-ver-pill">2.0</span>
           </div>
           <span class="badge-offline-first" id="brandPersistenceBadge" title="Offline-First IndexedDB Persistent">Synced</span>
           <span class="app-title-editable" id="docTitle" contenteditable="true" title="Click to rename board">Clan War Room</span>
